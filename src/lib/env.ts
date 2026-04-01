@@ -5,6 +5,22 @@ export function getSupabaseEnv() {
   };
 }
 
+function normalizeUrl(url: string) {
+  return url.endsWith("/") ? url.slice(0, -1) : url;
+}
+
+export function getAppUrl() {
+  const configuredUrl =
+    process.env.NEXT_PUBLIC_APP_URL ??
+    process.env.APP_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : undefined) ??
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined);
+
+  return configuredUrl ? normalizeUrl(configuredUrl) : null;
+}
+
 export function isSupabaseConfigured() {
   const { url, publishableKey } = getSupabaseEnv();
   return Boolean(url && publishableKey);
