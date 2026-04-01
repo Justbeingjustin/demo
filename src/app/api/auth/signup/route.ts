@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
-import { getAppUrl, isSupabaseConfigured } from "@/lib/env";
+import { isSupabaseConfigured } from "@/lib/env";
 import { createRouteClient } from "@/lib/supabase/route";
 
 const credentialsSchema = z.object({
@@ -31,17 +31,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { supabase, applyCookies } = createRouteClient(request);
-  const appUrl = getAppUrl();
-  const emailRedirectTo = new URL(
-    "/auth/callback",
-    appUrl ?? request.nextUrl.origin
-  ).toString();
-  const { data, error } = await supabase.auth.signUp({
-    ...parsed.data,
-    options: {
-      emailRedirectTo,
-    },
-  });
+  const { data, error } = await supabase.auth.signUp(parsed.data);
 
   if (error || !data.user) {
     return NextResponse.json(
