@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f2efe7;
+  --foreground: #14212b;
+  --muted-foreground: #5e6974;
+  --accent: #d7ecdf;
+  --accent-foreground: #13594a;
+  --panel: rgba(255, 255, 255, 0.72);
+  --ring: #13594a;
+  --font-sans-ui: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono-ui: "SFMono-Regular", "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans-ui);
+  --font-mono: var(--font-mono-ui);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.88), transparent 35%),
+    radial-gradient(circle at 85% 10%, rgba(218, 153, 72, 0.16), transparent 18%),
+    radial-gradient(circle at 80% 65%, rgba(19, 89, 74, 0.14), transparent 22%),
+    linear-gradient(180deg, #f4f1ea 0%, #ebe7de 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans-ui);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.mesh-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.mesh-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(20, 33, 43, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 33, 43, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 88%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.swagger-ui {
+  font-family: var(--font-heading), sans-serif;
+}
+
+.swagger-ui .topbar {
+  display: none;
+}
