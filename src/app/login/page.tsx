@@ -19,7 +19,7 @@ export default async function LoginPage() {
 
   return (
     <main className="mesh-shell min-h-screen px-4 py-6 md:px-8">
-      <div className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-xl items-center">
+      <div className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-xl items-center justify-center">
         <AuthPanel configured={configured} />
       </div>
     </main>

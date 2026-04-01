@@ -23,7 +23,7 @@ export function AuthPanel({ configured }: { configured: boolean }) {
   const [mode, setMode] = useState<(typeof modes)[number]["value"]>("login");
 
   return (
-    <Card className="bg-white/85">
+    <Card className="w-full max-w-md bg-white/85">
       <CardHeader className="p-6 pb-0">
         <CardTitle className="text-3xl tracking-[-0.05em]">
           {mode === "login" ? "Login" : "Create account"}
